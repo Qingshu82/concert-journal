@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的演唱會票根冊</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="票根冊"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#7b2ff7">
+<style>
+:root{--bg:#f6f1fb;--card:#fff;--tx:#241a33;--mut:#7a6d8c;--ac:#c04fd8;--ac2:#ff6fa8;--bd:#e4d8f0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#130d1f;--card:#1e1630;--tx:#f3ecff;--mut:#a99bc4;--bd:#3a2d52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#130d1f;--card:#1e1630;--tx:#f3ecff;--mut:#a99bc4;--bd:#3a2d52;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 90px}
+h1{font-size:26px;margin:8px 0 2px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+#grid{display:grid;gap:18px}
+.t{position:relative;display:flex;min-height:158px;border-radius:16px;color:#fff;cursor:pointer;background-size:cover;background-position:center;box-shadow:0 8px 22px rgba(80,20,120,.28);transition:transform .2s;overflow:hidden}
+.t:active{transform:scale(.985)}
+.t::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.2))}
+.m{position:relative;flex:1;padding:16px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.a{font-size:13px;letter-spacing:2px;opacity:.9}
+.n{font-size:21px;font-weight:700;line-height:1.25;margin:4px 0;word-break:break-word}
+.i{font-size:13px;opacity:.92}
+.s{position:relative;width:100px;border-left:2px dashed rgba(255,255,255,.65);padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;background:rgba(0,0,0,.25);font-size:13px}
+.s b{font-size:15px}.st{color:#ffd166;letter-spacing:1px}
+.nt{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--bg);right:91px}
+.nt.u{top:-10px}.nt.d{bottom:-10px}
+.nn{position:relative;font-size:12px;opacity:.85;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.empty{text-align:center;color:var(--mut);padding:50px 10px;border:2px dashed var(--bd);border-radius:16px}
+#add{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;color:#fff;font-size:30px;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 6px 18px rgba(192,79,216,.5);cursor:pointer}
+dialog{width:min(520px,94vw);border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--tx);max-height:92vh}
+dialog::backdrop{background:rgba(10,5,20,.6)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw i{width:34px;height:34px;border-radius:50%;cursor:pointer;border:3px solid transparent}
+.sw i.on{border-color:var(--tx)}
+.bt{display:flex;gap:10px;margin-top:16px}
+.bt button{flex:1;padding:12px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.ok{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.gh{background:var(--bg);color:var(--tx)}.dl{background:#e5484d;color:#fff}
+.pv{height:70px;border-radius:10px;margin-top:8px;background-size:cover;background-position:center}.tb{display:flex;gap:8px;margin-bottom:16px}.tb button,.wf button{padding:9px 14px;border-radius:20px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.h2{font-size:18px;margin:30px 0 10px}.wf{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}.wf input:first-child{grid-column:1/-1}.w{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:8px}.w span:first-child{flex:1;min-width:0;word-break:break-word}.cd{color:var(--ac);font-weight:700;font-size:14px}.w b{cursor:pointer;color:var(--mut);padding:4px 8px}#im{width:100%;border-radius:12px;margin-top:10px}#bx{height:160px;font-size:12px}
+</style></head><body>
+<main>
+<h1>🎤 我的演唱會票根冊</h1>
+<div class="sub" id="stat"></div>
+<div class="tb"><button id="rv">📊 年度回顧</button><button id="bk">💾 備份／還原</button></div>
+<div id="grid"></div>
+<h2 class="h2">⭐ 想去的演唱會</h2>
+<div class="wf"><input id="wt" placeholder="演唱會或搶票名稱"><input id="wd" type="date"><button id="wa">加入</button></div>
+<div id="wl"></div>
+</main>
+<button id="add" aria-label="新增票根">＋</button>
+<dialog id="d"><form id="f" method="dialog" onsubmit="return false">
+<h3 id="ttl" style="margin:0 0 4px">新增票根</h3>
+<label>藝人／團體</label><input id="fa" required>
+<label>演唱會名稱</label><input id="fn" required>
+<div class="r"><div><label>日期</label><input id="fd" type="date"></div><div><label>評分</label><select id="fr"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div></div>
+<div class="r"><div><label>場地</label><input id="fv"></div><div><label>座位</label><input id="fs"></div></div>
+<div class="r"><div><label>票價 (NT$)</label><input id="fp" type="number" inputmode="numeric" min="0"></div><div><label>周邊／交通住宿</label><input id="fx" type="number" inputmode="numeric" min="0"></div></div>
+<label>心得／回憶</label><textarea id="fo" rows="4"></textarea>
+<label>票根背景：選配色，或上傳圖片</label>
+<div class="sw" id="sw"></div>
+<input id="fi" type="file" accept="image/*" style="margin-top:8px">
+<div class="pv" id="pv"></div>
+<div class="bt"><button type="button" class="gh" id="shr" hidden>分享圖</button><button type="button" class="dl" id="del" hidden>刪除</button><button type="button" class="gh" id="cc">取消</button><button type="button" class="ok" id="sv">儲存</button></div>
+</form></dialog>
+<dialog id="d2"><h3 id="t2" style="margin:0 0 8px"></h3><select id="ry" hidden></select><div class="sub" id="sx" style="margin:8px 0 0"></div><img id="im" alt=""><div class="bt"><button type="button" class="gh" id="c2">關閉</button></div></dialog>
+<dialog id="d3"><h3 style="margin:0 0 8px">備份與還原</h3><div class="sub" id="bm">按「產生備份碼」後，全選複製並貼到備忘錄保存；要還原時把備份碼貼回這裡按「匯入」。</div><textarea id="bx"></textarea><div class="bt"><button type="button" class="gh" id="bd">⬇️ 下載備份檔</button><button type="button" class="gh" id="br">📂 從檔案還原</button><input id="bf" type="file" accept=".json,application/json" hidden></div><div class="bt"><button type="button" class="gh" id="c3">關閉</button><button type="button" class="gh" id="bi">匯入</button><button type="button" class="ok" id="bo">產生備份碼</button></div></dialog>
+<script>
+const G=['linear-gradient(135deg,#7b2ff7,#f107a3)','linear-gradient(135deg,#0f2027,#2c5364)','linear-gradient(135deg,#f12711,#f5af19)','linear-gradient(135deg,#11998e,#38ef7d)','linear-gradient(135deg,#232526,#8e44ad)','linear-gradient(135deg,#ff9a9e,#a18cd1)'];
+let L=[],cur=null,bg=G[0];
+try{L=JSON.parse(localStorage.getItem('tk')||'[]')}catch(e){}
+const $=s=>document.querySelector(s);
+const save=()=>{try{localStorage.setItem('tk',JSON.stringify(L))}catch(e){alert('儲存空間不足，請刪除部分舊圖片')}};
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const css=b=>b.startsWith('data:')?`url('${b}')`:b;
+function render(){
+  const a=[...L].sort((x,y)=>(y.d||'').localeCompare(x.d||''));
+  $('#stat').textContent=L.length?`已收藏 ${L.length} 張票根・${new Set(L.map(x=>x.a)).size} 位藝人`:'把每一場感動都收藏起來';
+  $('#grid').innerHTML=a.length?a.map(x=>`<div class="t" data-id="${x.id}" style="background-image:${css(x.bg)}"><div class="m"><div><div class="a">${esc(x.a)}</div><div class="n">${esc(x.n)}</div></div><div><div class="i">${esc(x.d)}　${esc(x.v)}</div>${x.o?`<div class="nn">${esc(x.o)}</div>`:''}</div></div><div class="s"><span>SEAT</span><b>${esc(x.s)||'—'}</b><span class="st">${'★'.repeat(x.r)}${'☆'.repeat(5-x.r)}</span></div><span class="nt u"></span><span class="nt d"></span></div>`).join(''):'<div class="empty">還沒有票根<br>點右下角 ＋ 新增第一張吧</div>';
+}
+function sw(){$('#sw').innerHTML=G.map((g,i)=>`<i data-g="${i}" style="background:${g}" class="${bg===g?'on':''}"></i>`).join('');$('#pv').style.backgroundImage=css(bg)}
+function open_(id){
+  cur=id;const x=L.find(y=>y.id===id)||{a:'',n:'',d:'',v:'',s:'',o:'',r:5,bg:G[0]};
+  $('#ttl').textContent=id?'編輯票根':'新增票根';$('#del').hidden=!id;
+  $('#fa').value=x.a;$('#fn').value=x.n;$('#fd').value=x.d;$('#fv').value=x.v;$('#fs').value=x.s;$('#fo').value=x.o;$('#fr').value=x.r;$('#fp').value=x.p||'';$('#fx').value=x.x||'';$('#fi').value='';
+  bg=x.bg;sw();$('#d').showModal();
+}
+$('#add').onclick=()=>open_(null);
+$('#cc').onclick=()=>$('#d').close();
+$('#grid').onclick=e=>{const t=e.target.closest('.t');if(t)open_(t.dataset.id)};
+$('#sw').onclick=e=>{const g=e.target.dataset.g;if(g!==undefined){bg=G[g];sw()}};
+$('#fi').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);bg=c.toDataURL('image/jpeg',.7);sw()};im.src=rd.result};
+  rd.readAsDataURL(f);
+};
+$('#sv').onclick=()=>{
+  if(!$('#fa').value.trim()||!$('#fn').value.trim()){$('#ttl').textContent='⚠️ 請填寫藝人與演唱會名稱';return}
+  const o={id:cur||String(Date.now()),a:$('#fa').value.trim(),n:$('#fn').value.trim(),d:$('#fd').value,v:$('#fv').value,s:$('#fs').value,o:$('#fo').value,r:+$('#fr').value,u:Date.now(),p:+$('#fp').value||0,x:+$('#fx').value||0,bg};
+  const i=L.findIndex(y=>y.id===o.id);i>=0?L[i]=o:L.push(o);
+  save();render();$('#d').close();
+};
+$('#del').onclick=()=>{const b=$('#del');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='再按一次確認刪除';setTimeout(()=>{b.dataset.c='';b.textContent='刪除'},3000);return}b.dataset.c='';b.textContent='刪除';L=L.filter(y=>y.id!==cur);save();render();$('#d').close()};
+render();
+let W=[];try{W=JSON.parse(localStorage.getItem('wl')||'[]')}catch(e){}
+const saveW=()=>{try{localStorage.setItem('wl',JSON.stringify(W))}catch(e){}};
+const money=n=>'NT$'+Math.round(n).toLocaleString();
+const spent=l=>l.reduce((s,x)=>s+(x.p||0)+(x.x||0),0);
+const F='"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+const P=[['#7b2ff7','#f107a3'],['#0f2027','#2c5364'],['#f12711','#f5af19'],['#11998e','#38ef7d'],['#232526','#8e44ad'],['#ff9a9e','#a18cd1']];
+const fit=(c,t,w,s)=>{c.font=`700 ${s}px ${F}`;while(c.measureText(t).width>w&&s>18){s-=2;c.font=`700 ${s}px ${F}`}};
+const r0=render;
+render=function(){r0();const sp=spent(L);if(L.length&&sp)$('#stat').textContent+=`・累計花費 ${money(sp)}`;const t0=new Date().setHours(0,0,0,0);$('#wl').innerHTML=W.length?W.sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')).map(w=>{const n=w.d?Math.round((new Date(w.d+'T00:00')-t0)/864e5):null;return `<div class="w"><span>${esc(w.t)}</span><span class="cd">${n===null?'':n>0?'還有 '+n+' 天':n===0?'就是今天！':'已過'}</span><b data-w="${w.id}">✕</b></div>`}).join(''):'<div class="sub">還沒有想去的演唱會，先加一個吧</div>'};
+$('#wa').onclick=()=>{const t=$('#wt').value.trim();if(!t)return;W.push({id:String(Date.now()),t,d:$('#wd').value,u:Date.now()});saveW();$('#wt').value='';$('#wd').value='';render()};
+$('#wl').onclick=e=>{const id=e.target.dataset.w;if(id){W=W.filter(w=>w.id!==id);saveW();render()}};
+const o0=open_;open_=function(id){o0(id);$('#shr').hidden=!id};
+function showImg(t,s,u,yr){$('#t2').textContent=t;$('#sx').textContent=s;$('#ry').hidden=!yr;$('#im').src=u;$('#d2').showModal()}
+$('#c2').onclick=()=>$('#d2').close();$('#c3').onclick=()=>$('#d3').close();
+function review(y){const l=L.filter(x=>(x.d||'').startsWith(y)),c={};l.forEach(x=>c[x.a]=(c[x.a]||0)+1);const tp=Object.entries(c).sort((a,b)=>b[1]-a[1])[0],avg=l.length?(l.reduce((s,x)=>s+x.r,0)/l.length).toFixed(1):'-';const cv=document.createElement('canvas');cv.width=800;cv.height=1000;const g=cv.getContext('2d');const gr=g.createLinearGradient(0,0,800,1000);gr.addColorStop(0,'#7b2ff7');gr.addColorStop(1,'#f107a3');g.fillStyle=gr;g.fillRect(0,0,800,1000);g.fillStyle='#fff';g.textAlign='center';g.font=`700 56px ${F}`;g.fillText(y+' 追星回顧',400,140);g.font=`400 28px ${F}`;g.fillText('MY CONCERT YEAR',400,190);[[l.length,'場演唱會'],[Object.keys(c).length,'位藝人'],[tp?tp[0]:'—',tp?'最常看（'+tp[1]+' 場）':'最常看'],[avg+' ★','平均評分'],[money(spent(l)),'年度總花費']].forEach((r,i)=>{const yy=300+i*135;fit(g,String(r[0]),680,60);g.fillText(String(r[0]),400,yy);g.font=`400 26px ${F}`;g.fillText(r[1],400,yy+42)});return cv.toDataURL('image/png')}
+$('#rv').onclick=()=>{const ys=[...new Set(L.map(x=>(x.d||'').slice(0,4)).filter(Boolean).concat(String(new Date().getFullYear())))].sort().reverse();$('#ry').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');showImg('年度回顧','長按圖片即可儲存，或直接截圖分享',review(ys[0]),true)};
+$('#ry').onchange=e=>{$('#im').src=review(e.target.value)};
+function ticketImg(x,cb){const cv=document.createElement('canvas');cv.width=1000;cv.height=520;const c=cv.getContext('2d');c.save();c.beginPath();c.roundRect(0,0,1000,520,36);c.clip();const go=()=>{c.fillStyle='rgba(0,0,0,.45)';c.fillRect(0,0,1000,520);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(800,0,200,520);c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=3;c.setLineDash([10,10]);c.beginPath();c.moveTo(800,30);c.lineTo(800,490);c.stroke();c.setLineDash([]);c.fillStyle='#fff';c.font=`600 28px ${F}`;c.fillText(x.a,50,90);fit(c,x.n,700,60);c.fillText(x.n,50,190);c.font=`400 28px ${F}`;c.fillText(((x.d||'')+'  '+(x.v||'')).slice(0,34),50,450);c.textAlign='center';c.font=`400 24px ${F}`;c.fillText('SEAT',900,200);fit(c,x.s||'—',170,34);c.fillText(x.s||'—',900,250);c.fillStyle='#ffd166';c.font=`30px ${F}`;c.fillText('★'.repeat(x.r)+'☆'.repeat(5-x.r),900,310);c.restore();c.globalCompositeOperation='destination-out';[0,520].forEach(y=>{c.beginPath();c.arc(800,y,22,0,7);c.fill()});cb(cv.toDataURL('image/png'))};if(x.bg.startsWith('data:')){const im=new Image();im.onload=()=>{const s=Math.max(1000/im.width,520/im.height);c.drawImage(im,(1000-im.width*s)/2,(520-im.height*s)/2,im.width*s,im.height*s);go()};im.src=x.bg}else{const p=P[G.indexOf(x.bg)]||P[0],g=c.createLinearGradient(0,0,1000,520);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);c.fillStyle=g;c.fillRect(0,0,1000,520);go()}}
+$('#shr').onclick=()=>{const x=L.find(y=>y.id===cur);if(!x)return;ticketImg(x,u=>{$('#d').close();showImg('票根分享圖','長按圖片即可儲存或分享，也可以直接截圖',u,false)})};
+$('#bk').onclick=()=>{$('#bx').value='';$('#d3').showModal()};
+$('#bo').onclick=()=>{const b=$('#bx');b.value=JSON.stringify({t:L,w:W});b.select();try{navigator.clipboard.writeText(b.value).catch(()=>{})}catch(e){}$('#bm').textContent='已產生。請全選複製，貼到備忘錄或雲端筆記保存（有上傳照片時內容會很長）。'};
+$('#bi').onclick=()=>{try{const o=JSON.parse($('#bx').value);if(!Array.isArray(o.t))throw 0;const ids=new Set(L.map(x=>x.id));o.t.forEach(x=>{if(!ids.has(x.id))L.push(x)});(o.w||[]).forEach(w=>{if(!W.some(v=>v.id===w.id))W.push(w)});save();saveW();render();$('#bm').textContent='匯入完成：已合併，不會覆蓋現有票根。'}catch(e){$('#bm').textContent='格式不正確，請貼上完整的備份碼。'}};
+let col=null,cu={},tm=0,bz=0,ag=0;
+const stt=m=>{const e=$('#sy');if(e)e.textContent=m};
+$('.tb').insertAdjacentHTML('beforeend','<span id=sy class=sub style=margin:0;align-self:center></span>');
+[...L,...W].forEach(x=>{x.u=x.u||1});
+function merge(docs){let ch=0;docs.forEach(d=>{const v=d.data()||{},k=d.id,a=k[0]==='t'?L:W;cu[k]={u:v.u||0,del:!!v.del};const i=a.findIndex(y=>y.id===v.id),lo=i>=0?a[i]:null;if(v.del){if(lo&&(lo.u||0)<=v.u){a.splice(i,1);ch=1}}else if(!lo){a.push(v);ch=1}else if((v.u||0)>(lo.u||0)){a[i]=v;ch=1}});if(ch){save();saveW()}}
+async function push(){if(!col)return;if(bz){ag=1;return}bz=1;try{const live=new Set([...L.map(x=>'t'+x.id),...W.map(x=>'w'+x.id)]),ops=[];[['t',L],['w',W]].forEach(([p,a])=>a.forEach(x=>{x.u=x.u||1;const k=p+x.id,c=cu[k];if(!c||(c.u||0)<x.u)ops.push([k,JSON.stringify(x).length>240000?{...x,bg:G[0]}:x,x.u,0])}));Object.keys(cu).forEach(k=>{if(!live.has(k)&&!cu[k].del)ops.push([k,{id:k.slice(1),del:1,u:Date.now()},Date.now(),1])});for(const [k,b,u,dl] of ops){await col.doc(k).set(b);cu[k]={u,del:!!dl}}stt('☁️ 已同步 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}))}catch(e){stt('☁️ 同步失敗，稍後會再試')}bz=0;if(ag){ag=0;push()}}
+async function pull(){if(!col)return;try{stt('☁️ 同步中…');const s=await col.get();merge(s.docs);render();push()}catch(e){stt('☁️ 同步失敗')}}
+const r1=render;render=function(){r1();clearTimeout(tm);tm=setTimeout(push,900)};
+(async()=>{try{if(!window.claude)return;const [db,us]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!us)return;const id=await us.id();if(!id)return;col=db.collection('data/users/'+id);await pull()}catch(e){}})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+render();
+$('#bd').onclick=()=>{const b=new Blob([JSON.stringify({t:L,w:W})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='票根備份-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();$('#bm').textContent='已下載備份檔，請保存到「檔案」App 或 iCloud。'};
+$('#br').onclick=()=>$('#bf').click();
+$('#bf').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{$('#bx').value=t;$('#bi').click()})};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+try{navigator.storage&&navigator.storage.persist()}catch(e){}
+</script></body></html>
