@@ -109,7 +109,7 @@ $('#add').onclick=()=>open_(null);
 $('#cc').onclick=()=>$('#d').close();
 $('#grid').onclick=e=>{const t=e.target.closest('.t');if(t)open_(t.dataset.id)};
 $('#sw').onclick=e=>{const g=e.target.dataset.g;if(g!==undefined){bg=G[g];sw()}};
-$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const s=Math.min(1,640/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);bg=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(u);sw();$('#pm').textContent='✅ 已套用圖片，記得按「儲存」'};im.onerror=()=>{$('#pm').textContent='⚠️ 這張圖片讀取失敗，請換一張，或先截圖再上傳'};im.src=u};
+$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const pm=$('#pm');pm.textContent='圖片處理中…';const rd=new FileReader();rd.onerror=()=>{pm.textContent='⚠️ 檔案讀取失敗，請換一張再試'};rd.onload=()=>{const im=new Image();im.onload=()=>{try{const s=Math.min(1,640/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);bg=c.toDataURL('image/jpeg',.7);sw();pm.textContent='✅ 已套用圖片，記得按「儲存」'}catch(x){pm.textContent='⚠️ 圖片處理失敗，請換一張再試'}};im.onerror=()=>{pm.textContent='⚠️ 這張圖片格式無法讀取，請改用 JPG／PNG 或截圖後再上傳'};im.src=rd.result};rd.readAsDataURL(f)};
 $('#sv').onclick=()=>{
   if(!$('#fa').value.trim()||!$('#fn').value.trim()){$('#ttl').textContent='⚠️ 請填寫藝人與演唱會名稱';return}
   const o={id:cur||String(Date.now()),a:$('#fa').value.trim(),n:$('#fn').value.trim(),d:$('#fd').value,v:$('#fv').value,s:$('#fs').value,o:$('#fo').value,r:+$('#fr').value,u:Date.now(),p:+$('#fp').value||0,x:+$('#fx').value||0,bg};
